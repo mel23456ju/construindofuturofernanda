@@ -1,9 +1,9 @@
 import { randomUUID } from 'crypto';
 
 export default async function handler(req, res) {
-  const ZENITH_API_URL = 'https://api.zenithworld.com.br/integrations/checkouts';
-  const ZENITH_PUBLIC_KEY = 'zp_pub_252245bb33f50e89d481f2fd909c91fb';
-  const ZENITH_SECRET_KEY = 'zp_sec_dc74d58555de16f6838c0246ed0991291642443bb9e19c97';
+  const SAFEFY_API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
+  const SAFEFY_PUBLIC_KEY = 'pk_production_55252a17ad1cfc1d9632c8704e2fb947f8233fc40d174a98';
+  const SAFEFY_SECRET_KEY = 'sk_production_a3fb186f7665201f5730c68a3279e83e3010c1d68e17de3459132ffa9bfbafb1';
 
   const amount = parseFloat(req.query.amount) || 0;
   const nome = (req.query.nome || 'Construindo Futuro').trim();
@@ -16,27 +16,22 @@ export default async function handler(req, res) {
 
   const amountCents = Math.round(amount * 100);
 
-  if (telefone.length > 2 && telefone.startsWith('55')) {
-    telefone = telefone.slice(2);
+  if (telefone.length > 2 && !telefone.startsWith('55')) {
+    telefone = '55' + telefone;
   }
 
   const payload = {
+    method: 'Pix',
     amount: amountCents,
     currency: 'BRL',
-    country: 'BR',
-    environment: 'production',
-    paymentMethod: 'pix',
-    referenceId: 'doacao-' + randomUUID().slice(0, 8),
+    description: 'Doacao Fernanda - Construindo Futuro',
+    externalId: 'doacao-' + randomUUID().slice(0, 8),
+    callbackUrl: 'https://construindofuturo.co.ua/api/safefy-webhook',
+    pixExpirationMinutes: 1440,
     customerName: nome,
+    customerDocument: '12345678909',
     customerEmail: 'doacao@construindofuturo.co.ua',
-    metadata: {
-      customerName: nome,
-      customerEmail: 'doacao@construindofuturo.co.ua',
-      customerDocument: '12345678909',
-      customerPhone: '+55' + telefone
-    },
-    returnUrl: 'https://construindofuturo.co.ua/fernanda/',
-    cancelUrl: 'https://construindofuturo.co.ua/fernanda/'
+    customerPhone: telefone
   };
 
   let pixCode = '';
@@ -44,24 +39,17 @@ export default async function handler(req, res) {
   let erro = '';
 
   try {
-    const response = await fetch(ZENITH_API_URL, {
+    const response = await fetch(SAFEFY_API_URL, {
       method: 'POST',
       headers: {
-        'X-API-Key': ZENITH_PUBLIC_KEY,
-        'X-API-Secret': ZENITH_SECRET_KEY,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': randomUUID()
+        'X-Api-Key': SAFEFY_PUBLIC_KEY,
+        'X-Api-Secret': SAFEFY_SECRET_KEY,
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
     });
 
     if (!response.ok) {
-      let msg = '';
-      try {
-        const errData = await response.json();
-        msg = JSON.stringify(errData).toLowerCase();
-      } catch (_) {}
-
       if (response.status === 401 || response.status === 403) {
         erro = 'Pagamento temporariamente indisponivel. Tente novamente em instantes.';
       } else if (response.status === 400 || response.status === 422) {
@@ -72,16 +60,8 @@ export default async function handler(req, res) {
     } else {
       const json = await response.json();
 
-      transactionId = json.checkout?.id || json.id || json.checkoutId || '';
-
-      if (json.nextAction?.type === 'qr_code' && json.nextAction?.code) {
-        pixCode = json.nextAction.code;
-      } else if (json.nextAction?.type === 'redirect' && json.nextAction?.url) {
-        res.redirect(302, json.nextAction.url);
-        return;
-      } else {
-        pixCode = json.nextAction?.code || json.nextAction?.details?.pixCode || '';
-      }
+      transactionId = json.data?.id || '';
+      pixCode = json.data?.pix?.copyAndPaste || '';
 
       if (!pixCode && !transactionId) {
         erro = 'Resposta inesperada do gateway. Tente novamente.';
@@ -482,7 +462,7 @@ img { max-width:100%; height:auto; display:block; }
 <script>
 !function (w, d, t) {
 w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var i=document.createElement("script");i.type="text/javascript",i.async=!0,i.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(i,a)};
-ttq.load('DAM37FRC77U9262DRU6G');
+ttq.load('DC7GD9BC77U703IH1IG0');
 ttq.page();
 }(window, document, 'ttq');
 </script>
@@ -562,6 +542,11 @@ function checkPaymentStatus() {
     if (fbp) params += '&fbp=' + encodeURIComponent(fbp);
     if (fbc) params += '&fbc=' + encodeURIComponent(fbc);
     params += '&page_url=' + encodeURIComponent(window.location.href);
+    var urlParams = new URLSearchParams(window.location.search);
+    ['utm_source','utm_campaign','utm_medium','utm_content','utm_term','sck','nome','telefone'].forEach(function(k) {
+        var v = urlParams.get(k);
+        if (v) params += '&' + k + '=' + encodeURIComponent(v);
+    });
     fetch('/api/check-status?' + params)
         .then(function(r) { return r.json(); })
         .then(function(data) {
