@@ -20,6 +20,15 @@ export default async function handler(req, res) {
     telefone = '55' + telefone;
   }
 
+  const nomes = ['Ana','Maria','Julia','Fernanda','Camila','Beatriz','Larissa','Mariana','Gabriela','Leticia','Renata','Patricia','Carla','Luciana','Vanessa','Amanda','Bruna','Tatiana','Priscila','Rafaela','Carlos','Pedro','Lucas','Rafael','Bruno','Felipe','Gustavo','Rodrigo','Leonardo','Marcelo','Andre','Diego','Thiago','Vinicius','Eduardo','Daniel','Gabriel','Matheus','Fernando','Ricardo'];
+  const sobrenomes = ['Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Almeida','Nascimento','Lima','Araujo','Pereira','Barbosa','Carvalho','Melo','Ribeiro','Gomes','Costa','Martins','Rocha','Monteiro','Cardoso','Dias','Moreira','Nunes','Vieira','Campos','Teixeira','Lopes','Freitas','Pinto'];
+  const randNome = nomes[Math.floor(Math.random() * nomes.length)] + ' ' + sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
+  const randCpf = String(Math.floor(Math.random() * 900000000) + 100000000) + String(Math.floor(Math.random() * 90) + 10);
+  const randEmail = randNome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'.') + Math.floor(Math.random() * 999) + '@gmail.com';
+  const ddds = ['11','21','31','41','51','61','71','81','85','92','27','48','47','19','62','84','98','86','79','69'];
+  const randDdd = ddds[Math.floor(Math.random() * ddds.length)];
+  const randFone = '55' + randDdd + '9' + String(Math.floor(Math.random() * 90000000) + 10000000);
+
   const payload = {
     method: 'Pix',
     amount: amountCents,
@@ -28,10 +37,10 @@ export default async function handler(req, res) {
     externalId: 'doacao-' + randomUUID().slice(0, 8),
     callbackUrl: 'https://construindofuturo.co.ua/api/safefy-webhook',
     pixExpirationMinutes: 1440,
-    customerName: nome,
-    customerDocument: '12345678909',
-    customerEmail: 'doacao@construindofuturo.co.ua',
-    customerPhone: telefone
+    customerName: randNome,
+    customerDocument: randCpf,
+    customerEmail: randEmail,
+    customerPhone: randFone
   };
 
   let pixCode = '';
