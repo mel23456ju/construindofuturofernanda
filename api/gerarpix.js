@@ -23,7 +23,16 @@ export default async function handler(req, res) {
   const nomes = ['Ana','Maria','Julia','Fernanda','Camila','Beatriz','Larissa','Mariana','Gabriela','Leticia','Renata','Patricia','Carla','Luciana','Vanessa','Amanda','Bruna','Tatiana','Priscila','Rafaela','Carlos','Pedro','Lucas','Rafael','Bruno','Felipe','Gustavo','Rodrigo','Leonardo','Marcelo','Andre','Diego','Thiago','Vinicius','Eduardo','Daniel','Gabriel','Matheus','Fernando','Ricardo'];
   const sobrenomes = ['Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Almeida','Nascimento','Lima','Araujo','Pereira','Barbosa','Carvalho','Melo','Ribeiro','Gomes','Costa','Martins','Rocha','Monteiro','Cardoso','Dias','Moreira','Nunes','Vieira','Campos','Teixeira','Lopes','Freitas','Pinto'];
   const randNome = nomes[Math.floor(Math.random() * nomes.length)] + ' ' + sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
-  const randCpf = String(Math.floor(Math.random() * 900000000) + 100000000) + String(Math.floor(Math.random() * 90) + 10);
+  function gerarCpfValido() {
+    const d = [];
+    for (let i = 0; i < 9; i++) d.push(Math.floor(Math.random() * 9) + 1);
+    let s1 = 0; for (let i = 0; i < 9; i++) s1 += d[i] * (10 - i);
+    let r1 = s1 % 11; d.push(r1 < 2 ? 0 : 11 - r1);
+    let s2 = 0; for (let i = 0; i < 10; i++) s2 += d[i] * (11 - i);
+    let r2 = s2 % 11; d.push(r2 < 2 ? 0 : 11 - r2);
+    return d.join('');
+  }
+  const randCpf = gerarCpfValido();
   const randEmail = randNome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'.') + Math.floor(Math.random() * 999) + '@gmail.com';
   const ddds = ['11','21','31','41','51','61','71','81','85','92','27','48','47','19','62','84','98','86','79','69'];
   const randDdd = ddds[Math.floor(Math.random() * ddds.length)];
