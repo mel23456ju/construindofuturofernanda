@@ -4,8 +4,6 @@ export default async function handler(req, res) {
     return;
   }
 
-  const FB_PIXEL_ID = '28252040934472100';
-  const FB_ACCESS_TOKEN = 'EAAUUUjCZAP4sBTBUv0G7uBtCnCN7hx0UR8rIBUtKZC0BL8umeQZAgXVZAMRQ5dYRm6KXQ1nrua2CzFY1g0IdFJMAH4bwmtohIV1ztQc2qkGZBNG6ZCYDnSwlEjTZBNx1pm2y4i5bGBEIXtoN3PWZCZCzSRZAuDPTkknzY85ZBhE51tQmZAZB2LttcKBmOo32ioekY4gZDZD';
   const TT_PIXEL_ID = 'DC7GD9BC77U703IH1IG0';
   const TT_ACCESS_TOKEN = 'dc9223f264c27369c4a771254f9e4046e1b2b0f9';
   const UTMIFY_TOKEN = 'Y9pAKZhZ9G9jOedR9UVWZDYSYfO89TeLLIzV';
@@ -21,30 +19,6 @@ export default async function handler(req, res) {
       const amountBRL = amountCents / 100;
 
       if (transactionId && amountBRL > 0) {
-        try {
-          await fetch('https://graph.facebook.com/v18.0/' + FB_PIXEL_ID + '/events', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              data: [{
-                event_name: 'Purchase',
-                event_time: Math.floor(Date.now() / 1000),
-                action_source: 'website',
-                event_id: 'purchase_' + transactionId,
-                event_source_url: 'https://construindofuturo.co.ua/fernanda/',
-                user_data: {},
-                custom_data: {
-                  currency: 'BRL',
-                  value: amountBRL,
-                  content_name: 'Doacao Fernanda',
-                  content_category: 'doacao'
-                }
-              }],
-              access_token: FB_ACCESS_TOKEN
-            })
-          });
-        } catch (_) {}
-
         try {
           await fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
             method: 'POST',

@@ -341,24 +341,8 @@ w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","ide
 ttq.load('DC7GD9BC77U703IH1IG0');
 ttq.page();
 }(window, document, 'ttq');
-ttq.track('ViewContent', {content_name: 'Campanha Fernanda - Construindo Futuro', content_category: 'doacao'});
+ttq.track('ViewContent', {content_id: 'doacao_fernanda', content_name: 'Campanha Fernanda - Construindo Futuro', content_category: 'doacao', contents: [{content_id: 'doacao_fernanda', content_name: 'Doacao Fernanda', quantity: 1}]});
 </script>
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '28252040934472100');
-fbq('track', 'PageView');
-fbq('track', 'ViewContent', {content_name: 'Campanha Fernanda - Construindo Futuro', content_category: 'doacao'});
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=28252040934472100&ev=PageView&noscript=1"
-/></noscript>
 </head>
 <body>
 
@@ -676,8 +660,7 @@ function openDonationModal(){
   if(modal) {
     modal.classList.add('active');
     document.body.style.overflow='hidden';
-    if(typeof ttq!=='undefined') ttq.track('InitiateCheckout', {content_name:'Doacao Fernanda', content_category:'doacao'});
-    if(typeof fbq!=='undefined') fbq('track', 'InitiateCheckout', {content_name:'Doacao Fernanda', content_category:'doacao'});
+    if(typeof ttq!=='undefined') ttq.track('InitiateCheckout', {content_id:'doacao_fernanda', content_name:'Doacao Fernanda', content_category:'doacao', contents:[{content_id:'doacao_fernanda', content_name:'Doacao Fernanda', quantity:1}]});
     goToStep1();
   }
 }

@@ -2,8 +2,6 @@ export default async function handler(req, res) {
   const SAFEFY_API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
   const SAFEFY_PUBLIC_KEY = 'pk_production_55252a17ad1cfc1d9632c8704e2fb947f8233fc40d174a98';
   const SAFEFY_SECRET_KEY = 'sk_production_a3fb186f7665201f5730c68a3279e83e3010c1d68e17de3459132ffa9bfbafb1';
-  const FB_PIXEL_ID = '28252040934472100';
-  const FB_ACCESS_TOKEN = 'EAAUUUjCZAP4sBTBUv0G7uBtCnCN7hx0UR8rIBUtKZC0BL8umeQZAgXVZAMRQ5dYRm6KXQ1nrua2CzFY1g0IdFJMAH4bwmtohIV1ztQc2qkGZBNG6ZCYDnSwlEjTZBNx1pm2y4i5bGBEIXtoN3PWZCZCzSRZAuDPTkknzY85ZBhE51tQmZAZB2LttcKBmOo32ioekY4gZDZD';
   const TT_PIXEL_ID = 'DC7GD9BC77U703IH1IG0';
   const TT_ACCESS_TOKEN = 'dc9223f264c27369c4a771254f9e4046e1b2b0f9';
   const UTMIFY_TOKEN = 'Y9pAKZhZ9G9jOedR9UVWZDYSYfO89TeLLIzV';
@@ -38,40 +36,8 @@ export default async function handler(req, res) {
       const amountCents = json.data?.amount || 0;
       const amountBRL = amountCents / 100;
 
-      const fbp = req.query.fbp || '';
-      const fbc = req.query.fbc || '';
       const clientIp = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
       const userAgent = req.headers['user-agent'] || '';
-
-      const userData = {};
-      if (fbp) userData.fbp = fbp;
-      if (fbc) userData.fbc = fbc;
-      if (clientIp) userData.client_ip_address = clientIp;
-      if (userAgent) userData.client_user_agent = userAgent;
-
-      try {
-        await fetch('https://graph.facebook.com/v18.0/' + FB_PIXEL_ID + '/events', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            data: [{
-              event_name: 'Purchase',
-              event_time: Math.floor(Date.now() / 1000),
-              action_source: 'website',
-              event_id: 'purchase_' + orderId,
-              event_source_url: req.query.page_url || 'https://construindofuturo.co.ua/fernanda/',
-              user_data: userData,
-              custom_data: {
-                currency: 'BRL',
-                value: amountBRL,
-                content_name: 'Doacao Fernanda',
-                content_category: 'doacao'
-              }
-            }],
-            access_token: FB_ACCESS_TOKEN
-          })
-        });
-      } catch (_) {}
 
       try {
         await fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {

@@ -466,21 +466,6 @@ ttq.load('DC7GD9BC77U703IH1IG0');
 ttq.page();
 }(window, document, 'ttq');
 </script>
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '28252040934472100');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=28252040934472100&ev=PageView&noscript=1"
-/></noscript>
 </head>
 <body>
 ${bodyContent}
@@ -536,11 +521,7 @@ function getCookie(name) {
 
 function checkPaymentStatus() {
     if (!orderId || paymentConfirmed) return;
-    var fbp = getCookie('_fbp');
-    var fbc = getCookie('_fbc');
     var params = 'order_id=' + encodeURIComponent(orderId);
-    if (fbp) params += '&fbp=' + encodeURIComponent(fbp);
-    if (fbc) params += '&fbc=' + encodeURIComponent(fbc);
     params += '&page_url=' + encodeURIComponent(window.location.href);
     var urlParams = new URLSearchParams(window.location.search);
     ['utm_source','utm_campaign','utm_medium','utm_content','utm_term','sck','nome','telefone'].forEach(function(k) {
@@ -558,17 +539,11 @@ function checkPaymentStatus() {
                     ttq.track('CompletePayment', {
                         value: finalVal,
                         currency: 'BRL',
+                        content_id: 'doacao_fernanda',
                         content_name: 'Doacao Fernanda',
-                        content_category: 'doacao'
+                        content_category: 'doacao',
+                        contents: [{content_id: 'doacao_fernanda', content_name: 'Doacao Fernanda', quantity: 1, price: finalVal}]
                     });
-                }
-                if (typeof fbq !== 'undefined') {
-                    fbq('track', 'Purchase', {
-                        value: finalVal,
-                        currency: 'BRL',
-                        content_name: 'Doacao Fernanda',
-                        content_category: 'doacao'
-                    }, {eventID: evtId});
                 }
                 var spinner = document.querySelector('.aguarde-spinner');
                 var row = document.querySelector('.aguarde-row');
