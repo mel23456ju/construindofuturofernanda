@@ -34,7 +34,7 @@ export default async function handler(req, res) {
                 event_id: 'tt_purchase_' + transactionId,
                 event_time: Math.floor(Date.now() / 1000),
                 page: {
-                  url: 'https://construindofuturo.co.ua/fernanda/'
+                  url: 'https://construindofuturofernanda.vercel.app/'
                 },
                 properties: {
                   currency: 'BRL',

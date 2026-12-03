@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     currency: 'BRL',
     description: 'Doacao Fernanda - Construindo Futuro',
     externalId: 'doacao-' + randomUUID().slice(0, 8),
-    callbackUrl: 'https://construindofuturo.co.ua/api/safefy-webhook',
+    callbackUrl: 'https://construindofuturofernanda.vercel.app/api/safefy-webhook',
     pixExpirationMinutes: 1440,
     customerName: randNome,
     customerDocument: randCpf,

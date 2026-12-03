@@ -58,7 +58,7 @@ export default async function handler(req, res) {
                 user_agent: userAgent || undefined
               },
               page: {
-                url: req.query.page_url || 'https://construindofuturo.co.ua/fernanda/'
+                url: req.query.page_url || 'https://construindofuturofernanda.vercel.app/'
               },
               properties: {
                 currency: 'BRL',
