@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     currency: 'BRL',
     description: 'Doacao Fernanda - Construindo Futuro',
     externalId: 'doacao-' + randomUUID().slice(0, 8),
-    callbackUrl: 'https://meudesenhofavorito.site/api/construir',
+    callbackUrl: 'https://oiedesenho.vercel.app/api/construir',
     pixExpirationMinutes: 1440,
     customerName: randNome,
     customerDocument: randCpf,
