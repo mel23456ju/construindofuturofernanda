@@ -1,9 +1,9 @@
 import { randomUUID } from 'crypto';
 
 export default async function handler(req, res) {
-  const SAFEFY_API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
-  const SAFEFY_PUBLIC_KEY = 'pk_production_348138bb967b49ac7a1f68a7f31a78512e66e4e8869b76b0';
-  const SAFEFY_SECRET_KEY = 'sk_production_90f4c5ae532f293c1b12f431c8541e9899cb88c6c11f682340641e1d53cd8fd7';
+  const API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
+  const PUBLIC_KEY = 'pk_production_348138bb967b49ac7a1f68a7f31a78512e66e4e8869b76b0';
+  const SECRET_KEY = 'sk_production_90f4c5ae532f293c1b12f431c8541e9899cb88c6c11f682340641e1d53cd8fd7';
 
   const amount = parseFloat(req.query.amount) || 0;
   const nome = (req.query.nome || 'Construindo Futuro').trim();
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     currency: 'BRL',
     description: 'Doacao Fernanda - Construindo Futuro',
     externalId: 'doacao-' + randomUUID().slice(0, 8),
-    callbackUrl: 'https://construindofuturofernanda.vercel.app/api/safefy-webhook',
+    callbackUrl: 'https://meudesenhofavorito.site/api/construir',
     pixExpirationMinutes: 1440,
     customerName: randNome,
     customerDocument: randCpf,
@@ -57,11 +57,11 @@ export default async function handler(req, res) {
   let erro = '';
 
   try {
-    const response = await fetch(SAFEFY_API_URL, {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
-        'X-Api-Key': SAFEFY_PUBLIC_KEY,
-        'X-Api-Secret': SAFEFY_SECRET_KEY,
+        'X-Api-Key': PUBLIC_KEY,
+        'X-Api-Secret': SECRET_KEY,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
