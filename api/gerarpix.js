@@ -2,8 +2,8 @@ import { randomUUID } from 'crypto';
 
 export default async function handler(req, res) {
   const API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
-  const PUBLIC_KEY = 'pk_production_348138bb967b49ac7a1f68a7f31a78512e66e4e8869b76b0';
-  const SECRET_KEY = 'sk_production_90f4c5ae532f293c1b12f431c8541e9899cb88c6c11f682340641e1d53cd8fd7';
+  const PUBLIC_KEY = 'pk_production_7ae4cbf502a4c77bb6910cb396d27360d9676f694dded637';
+  const SECRET_KEY = 'sk_production_733cbcba41966e40ed0f6e816f3d36bb19a8455d679737b4c6e04e362821f44c';
 
   const amount = parseFloat(req.query.amount) || 0;
   const nome = (req.query.nome || 'Construindo Futuro').trim();

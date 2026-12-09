@@ -1,7 +1,7 @@
 export default async function handler(req, res) {
   const API_URL = 'https://api-payment.safefypay.com.br/v1/transactions';
-  const PUBLIC_KEY = 'pk_production_348138bb967b49ac7a1f68a7f31a78512e66e4e8869b76b0';
-  const SECRET_KEY = 'sk_production_90f4c5ae532f293c1b12f431c8541e9899cb88c6c11f682340641e1d53cd8fd7';
+  const PUBLIC_KEY = 'pk_production_7ae4cbf502a4c77bb6910cb396d27360d9676f694dded637';
+  const SECRET_KEY = 'sk_production_733cbcba41966e40ed0f6e816f3d36bb19a8455d679737b4c6e04e362821f44c';
   const TT_PIXEL_ID = 'DC7GD9BC77U703IH1IG0';
   const TT_ACCESS_TOKEN = 'dc9223f264c27369c4a771254f9e4046e1b2b0f9';
   const UTMIFY_TOKEN = 'Y9pAKZhZ9G9jOedR9UVWZDYSYfO89TeLLIzV';
